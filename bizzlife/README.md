@@ -1,9 +1,9 @@
-# Bizzlife – redesign i motyw WordPress
+# Bizzlife – redesign i dwa motywy WordPress
 
-Redesign strony i motyw WordPress dla biura rachunkowego Bizzlife z Radomia, w dwóch wersjach kolorystycznych: ciemnej (czerń i złoto) i jasnej (ciepła biel i złoto). Motyw został wdrożony u klienta. Później biuro zdecydowało się na inną stronę, dlatego pod adresem bizzlife.pl działa dziś inna wersja niż ta opisana tutaj.
+Redesign strony i dwa motywy WordPress dla biura rachunkowego Bizzlife z Radomia: ciemny (czerń i złoto) i jasny (ciepła biel i złoto). Motywy zostały wdrożone u klienta. Później biuro zdecydowało się na inną stronę, dlatego pod adresem bizzlife.pl działa dziś inna wersja niż ta opisana tutaj.
 
 **Status:** Zrealizowana (wdrożona u klienta, obecnie zastąpiona inną stroną)  
-**Moja rola:** projekt strony (redesign), motyw WordPress w dwóch wersjach kolorystycznych, instalacja i wdrożenie u klienta  
+**Moja rola:** projekt strony (redesign), dwa motywy WordPress (ciemny i jasny), instalacja i wdrożenie u klienta  
 **Narzędzia:** kod pisany z pomocą narzędzi AI, kluczowe decyzje projektowe po stronie zleceniodawcy
 
 | | |
@@ -17,7 +17,7 @@ Redesign strony i motyw WordPress dla biura rachunkowego Bizzlife z Radomia, w d
 | | |
 |---|---|
 | **Cel** | Nowoczesna strona biura rachunkowego, która jasno pokazuje usługi i zachęca do kontaktu, a biuro może ją edytować samo, bez page buildera. |
-| **Mój zakres** | Nowy projekt strony (redesign) i motyw WordPress w dwóch wersjach kolorystycznych, z treściami startowymi tworzonymi automatycznie. Kod pisałem z pomocą narzędzi AI. Kluczowe decyzje projektowe należały do zleceniodawcy. |
+| **Mój zakres** | Nowy projekt strony (redesign) i dwa motywy WordPress, ciemny i jasny, z treściami startowymi tworzonymi automatycznie. Kod pisałem z pomocą narzędzi AI. Kluczowe decyzje projektowe należały do zleceniodawcy. |
 | **Weryfikacja** | Wszystkie 19 podstron sprawdzone w przeglądarce na komputerze i telefonie: brak błędów skryptów, brak przewijania w bok, działające linki i kotwice, formularz w trybie pokazowym. |
 | **Efekt** | Motyw wdrożony u klienta. Biuro później zastąpiło go inną stroną, więc ten projekt można dziś obejrzeć w podglądzie z linków powyżej. |
 

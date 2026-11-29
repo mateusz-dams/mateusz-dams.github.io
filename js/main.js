@@ -231,7 +231,7 @@ function initTerminal() {
         let waiting = null;
 
         // Na telefonie i tablecie krótsze nazwy, żeby ścieżka zmieściła się w nagłówku
-        const short = { doswiadczenie: 'praca', 'w-czym-pracuje': 'narzedzia' };
+        const short = { doswiadczenie: 'praca', umiejetnosci: 'umiejetnosci' };
 
         // Tablet i mały laptop: bez „mateusz-dams/”, żeby menu obok logo się nie łamało
         const compact = window.matchMedia('(max-width: 1200px)');
@@ -351,7 +351,7 @@ function initNotFound() {
     const form = box.querySelector('[data-not-found-form]');
     const input = form.querySelector('input');
 
-    const sections = ['o-mnie', 'projekty', 'cwiczenia', 'doswiadczenie', 'w-czym-pracuje', 'kontakt'];
+    const sections = ['o-mnie', 'projekty', 'cwiczenia', 'doswiadczenie', 'umiejetnosci', 'kontakt'];
     const projects = [['pm-boxing', 'PM Boxing Studio'], ['movena', 'Movena Pilates Studio'], ['cod', 'Centrum Odkrywania Doskonałości'], ['bizzlife', 'Bizzlife']];
     const drills = [['topblind', 'Topblind'], ['austrowaren', 'Austrowaren'], ['silvermedica', 'Silver Medica'], ['azs', 'Portal leczenia AZS'], ['leadtrust', 'Leadtrust Group'], ['staxx', 'Staxx Polska']];
     const commands = ['help', 'ls', 'cd', 'whoami', 'projekty', 'cv', 'kontakt', 'clear'];
