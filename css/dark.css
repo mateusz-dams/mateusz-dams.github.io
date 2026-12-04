@@ -1,0 +1,270 @@
+/* =========================================================
+   Tryb ciemny (Północ)
+   Działa, gdy <html data-theme="dark"> (ustawia to skrypt w <head> i przycisk w menu).
+   Tylko kolory, tła i cienie: układ i responsywność są w style.css.
+   ========================================================= */
+
+/* --- Zmienne --- */
+
+[data-theme='dark'] {
+    --color-bg: #0a0e18;
+    --color-white: #121829;
+    --color-ink: #eef1fa;
+    --color-muted: #97a0b8;
+    --color-line: #1f2740;
+    --color-line-strong: #2f3a58;
+    --color-blue: #8ea2ff;
+    --color-violet: #8ea2ff;
+    --color-soft: #1b2547;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 12px 32px rgba(0, 0, 0, .07);
+    --shadow-hover: 0 24px 50px rgba(0, 0, 0, .14);
+
+    --color-bg-rgb: 10, 14, 24;
+    --color-bg-mobile: #0a0e18;
+    --color-shadow-rgb: 0, 0, 0;
+    --color-glow-rgb: 142, 162, 255;
+    --color-tab-active: #5b72f0;
+    --tabbar-border: #2f3a58;
+    --tabbar-bg: rgba(18, 24, 41, .8);
+    --tabbar-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+    --project-card-border: 1px solid rgba(142, 162, 255, .2);
+    --project-card-bg: linear-gradient(180deg, #202636, #121829 55%);
+    --project-card-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 48px rgba(0, 0, 0, .4);
+    --skill-tile-border: rgba(255, 255, 255, .08);
+    --skill-tile-bg: linear-gradient(160deg, #252a3a, #090d16);
+    --skill-tile-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 14px rgba(0, 0, 0, .35);
+    --icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2397a0b8' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+
+    /* Wspólne dla kart: jaśniejsza góra, obrys i głęboki cień */
+    --card-border: rgba(142, 162, 255, .2);
+    --card-bg: linear-gradient(180deg, #202636, #121829 55%);
+    --card-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 48px rgba(0, 0, 0, .4);
+    --window-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 60px -18px rgba(0, 0, 0, .7), 0 24px 60px -30px rgba(91, 114, 240, .45);
+}
+
+/* Ciemne sekcje (kontakt, stopka, zadanie klienta, mapa podstron) mają te same kolory co w jasnym motywie */
+[data-theme='dark'] .contact .contact__box,
+[data-theme='dark'] .footer,
+[data-theme='dark'] .client-brief,
+[data-theme='dark'] .site-map {
+    --color-bg: #0a0e18;
+    --color-ink: #121620;
+    --color-line: #e2e6ef;
+    --color-line-strong: #c3cbe6;
+    --color-soft: #eceffe;
+    --color-dark: #121620;
+}
+
+[data-theme='dark'] .contact .contact__box,
+[data-theme='dark'] .footer {
+    --color-blue: #2e4bf5;
+}
+
+/* --- Przyciski: główny jasny, w kontraście do tła --- */
+
+[data-theme='dark'] .btn--fill {
+    background: #f2f0ea;
+    color: #0a0e18;
+}
+
+[data-theme='dark'] .btn--fill::after {
+    background: linear-gradient(105deg, transparent 30%, rgba(10, 14, 24, .14) 50%, transparent 70%);
+}
+
+[data-theme='dark'] .btn--fill:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .4), 0 0 0 4px rgba(255, 255, 255, .1);
+}
+
+[data-theme='dark'] .btn--line {
+    background: transparent;
+}
+
+[data-theme='dark'] .btn--white::after {
+    background: linear-gradient(105deg, transparent 30%, rgba(142, 162, 255, .18) 50%, transparent 70%);
+}
+
+/* --- Nagłówek --- */
+
+/* Obrys cieniem, nie ramką: logo ma ten sam rozmiar w obu motywach */
+[data-theme='dark'] .header .header__logo {
+    box-shadow: inset 0 0 0 1px #2f3a58;
+    background-color: #121829;
+    color: #eef1fa;
+}
+
+[data-theme='dark'] .header .header__pill {
+    background-color: #1d2850;
+}
+
+[data-theme='dark'] .terminal .terminal__home {
+    color: #b8c4ff;
+}
+
+/* --- Hero: łuna za zdjęciem, okno ze zdjęciem i znaczki --- */
+
+[data-theme='dark'] .hero {
+    background: radial-gradient(45% 60% at 80% 35%, rgba(91, 114, 240, .22), transparent 70%);
+}
+
+[data-theme='dark'] .hero .portrait::before {
+    background: linear-gradient(140deg, #b8c4ff, #5b72f0);
+    box-shadow: 0 0 40px rgba(91, 114, 240, .45);
+}
+
+[data-theme='dark'] .hero .portrait__frame {
+    border-color: #2f3a58;
+}
+
+[data-theme='dark'] .float-card {
+    background:
+        linear-gradient(rgba(18, 24, 41, .94), rgba(18, 24, 41, .94)) padding-box,
+        linear-gradient(150deg, rgba(184, 196, 255, .7), rgba(142, 162, 255, .05) 60%) border-box;
+    box-shadow: 0 18px 40px rgba(71, 81, 128, .16), 0 2px 6px rgba(71, 81, 128, .06);
+}
+
+[data-theme='dark'] .float-card__icon {
+    background: linear-gradient(140deg, #b8c4ff, #5b72f0 75%);
+    box-shadow: 0 6px 16px rgba(91, 114, 240, .4);
+}
+
+[data-theme='dark'] .hero .float-card--top {
+    --color-white: #ffffff;
+}
+
+/* --- Okna przeglądarki: projekty i galeria --- */
+
+[data-theme='dark'] .browser,
+[data-theme='dark'] .gallery .gallery__window {
+    border-color: rgba(142, 162, 255, .22);
+    background-color: #121829;
+    box-shadow: var(--window-shadow);
+}
+
+[data-theme='dark'] .project:hover .browser {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 40px 70px -18px rgba(0, 0, 0, .75), 0 30px 70px -26px rgba(91, 114, 240, .6);
+}
+
+[data-theme='dark'] .browser__bar,
+[data-theme='dark'] .gallery .gallery__bar {
+    border-bottom-color: rgba(255, 255, 255, .06);
+    background: linear-gradient(180deg, #232838, #171d2d);
+}
+
+[data-theme='dark'] .browser__url,
+[data-theme='dark'] .gallery .gallery__url {
+    border-color: rgba(255, 255, 255, .07);
+    background-color: #080b13;
+    color: #97a0b8;
+}
+
+/* Kafel PM na telefonie i karta na górze podstrony: jasny tekst na ciemnym tle */
+[data-theme='dark'] .projects .project--featured,
+[data-theme='dark'] .project-hero .project-hero__grid > div {
+    --color-white: #ffffff;
+}
+
+/* --- Doświadczenie i umiejętności: karty odcinają się od tła --- */
+
+[data-theme='dark'] .experience.section--white {
+    background-color: #0a0e18;
+}
+
+[data-theme='dark'] .experience .experience__card,
+[data-theme='dark'] .skills .skills__col {
+    border-color: var(--card-border);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+}
+
+[data-theme='dark'] .experience .experience__stats li {
+    border-color: rgba(142, 162, 255, .14);
+    background-color: #080a12;
+}
+
+[data-theme='dark'] .experience .experience__stats strong {
+    color: #b8c4ff;
+}
+
+[data-theme='dark'] .experience .education {
+    border-color: rgba(142, 162, 255, .3);
+    background-color: rgba(142, 162, 255, .05);
+}
+
+/* Loga firm: COD i CEZAR mają ciemny znak, więc dostają jasny kafel */
+[data-theme='dark'] .experience .experience__logo {
+    border-color: rgba(255, 255, 255, .14);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+}
+
+[data-theme='dark'] .experience .experience__logo--light,
+[data-theme='dark'] .experience .experience__logo--wide {
+    border-color: rgba(255, 255, 255, .6);
+    background-color: #f4f6fb;
+}
+
+[data-theme='dark'] .experience .experience__logos .experience__logo + .experience__logo {
+    box-shadow: 0 0 0 3px #1b2132, 0 6px 16px rgba(0, 0, 0, .35);
+}
+
+/* Ikony z ciemnym znakiem rozjaśnione filtrem (WordPress szary, Apple biały).
+   Kafel pod nimi jest odwracany razem z ikoną, więc dostaje odwrócone kolory. */
+[data-theme='dark'] img[src$='wordpress-plain.svg'] {
+    filter: invert(1) brightness(1.15);
+}
+
+[data-theme='dark'] img[src$='icons/apple.webp'] {
+    filter: invert(1);
+}
+
+[data-theme='dark'] .skills .skills__list img[src$='wordpress-plain.svg'],
+[data-theme='dark'] .skills .skills__list img[src$='icons/apple.webp'] {
+    --skill-tile-border: rgba(0, 0, 0, .08);
+    --skill-tile-bg: linear-gradient(160deg, #dad5c5, #f6f2e9);
+    --skill-tile-shadow: inset 0 1px 0 rgba(0, 0, 0, .06);
+}
+
+/* --- Kontakt --- */
+
+[data-theme='dark'] .contact .contact__box::after {
+    background: radial-gradient(circle, rgba(46, 75, 245, .35), transparent 68%);
+}
+
+/* --- Strona 404: terminal jak okna przeglądarki --- */
+
+[data-theme='dark'] .not-found .not-found__terminal {
+    border-color: rgba(142, 162, 255, .22);
+    background-color: #080b13;
+    box-shadow: var(--window-shadow);
+}
+
+[data-theme='dark'] .not-found .not-found__bar {
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    background: linear-gradient(180deg, #232838, #171d2d);
+}
+
+[data-theme='dark'] .not-found .not-found__home {
+    color: #b8c4ff;
+}
+
+[data-theme='dark'] .not-found .not-found__screen a:hover {
+    text-decoration-color: #b8c4ff;
+}
+
+[data-theme='dark'] .not-found .not-found__title {
+    background: linear-gradient(110deg, #eef1fa 30%, #b8c4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* --- Dolny pasek na telefonie --- */
+
+[data-theme='dark'] .tabbar .tabbar__pill {
+    box-shadow: inset 0 0 0 1px rgba(142, 162, 255, .12);
+}
+
+/* --- Podstrony projektów --- */
+
+[data-theme='dark'] .project-end .next-project__btn {
+    box-shadow: 0 10px 24px rgba(142, 162, 255, .28);
+}

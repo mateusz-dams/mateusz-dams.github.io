@@ -14,17 +14,28 @@
     <meta property="og:url" content="https://mateusz-dams.github.io/cwiczenia/silvermedica.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#f4f6fb">
+    <meta name="theme-color" content="#f5f6f8">
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/fonts/bricolage-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/jetbrains-mono-bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/style.css?v=18">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="../js/main.js?v=18" defer></script>
+    <link rel="stylesheet" href="../css/style.css?v=23">
+    <link rel="stylesheet" href="../css/dark.css?v=3">
+    <!-- Przed rysowaniem strony: znacznik "js" (animacje nie mrugną) i motyw jasny / ciemny -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try { saved = localStorage.getItem('motyw'); } catch (e) { /* bez dostępu do pamięci przeglądarki */ }
+            var dark = saved ? saved === 'ciemny' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            root.classList.add('js');
+            root.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
+    <script src="../js/main.js?v=23" defer></script>
 </head>
 <body>
-<a class="skip" href="#tresc">Przejdź do treści</a>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header class="header" id="header">
     <div class="container header__inner">
@@ -36,12 +47,16 @@
             <a class="header__link" href="../index.html#umiejetnosci">Umiejętności</a>
             <a class="btn btn--line btn--small" href="#kontakt">Kontakt</a>
         </nav>
+        <button class="header__theme" type="button" data-theme-toggle aria-label="Włącz tryb ciemny" title="Tryb jasny / ciemny">
+            <svg class="header__theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="header__theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>
     </div>
 </header>
 
 <main id="tresc">
     <!-- Góra podstrony ćwiczenia -->
-    <section class="project-hero drill-hero">
+    <section class="project-hero practice-hero">
         <div class="container">
             <a class="project-hero__back" href="../index.html#cwiczenia">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
@@ -50,7 +65,7 @@
 
             <div class="project-hero__grid">
                 <div>
-                    <p class="project__meta reveal"><span class="tag tag--drill">Ćwiczenie 03 z 06</span>Klinika medyczna</p>
+                    <p class="project__meta reveal"><span class="tag tag--practice">Ćwiczenie 03 z 06</span>Klinika medyczna</p>
                     <h1 class="project-hero__title reveal">Silver Medica</h1>
                     <p class="project-hero__lead reveal">Strona kliniki medycznej dla całej rodziny. Projekt graficzny agencji Ajmer przeniesiony na kod: dziewięć podstron, od oferty i&nbsp;cennika po artykuły i&nbsp;pytania FAQ, dopasowanych od monitora do telefonu.</p>
                     <div class="project__buttons reveal">
@@ -70,7 +85,7 @@
                     </div>
                     <div class="project-facts__row">
                         <dt>Breakpointy</dt>
-                        <dd class="drill-hero__points"><span>1200</span><span>768</span><span>576</span></dd>
+                        <dd class="practice-hero__points"><span>1200</span><span>768</span><span>576</span></dd>
                     </div>
                 </dl>
             </div>
@@ -221,7 +236,7 @@
             </a>
         </div>
         <div class="container project-end__more">
-            <a class="prev-project" href="austrowaren.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="prev-project__text"><span class="prev-project__label">Poprzednie:</span> <strong>Austrowaren</strong></span></a>
+            <a class="prev-project" href="austrowaren.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><span class="prev-project__label">Poprzednie:</span> <strong>Austrowaren</strong></span></a>
         </div>
     </section>
 </main>
@@ -230,19 +245,18 @@
     <div class="container footer__main">
         <div class="footer__about">
             <a class="footer__logo" href="../index.html" aria-label="Mateusz Dams – strona główna"><span class="footer__logo-home">~/</span>mateusz-dams<span class="footer__logo-cursor" aria-hidden="true"></span></a>
-            <div class="footer__live" data-available>
-                <p class="footer__live-top"><span data-radom-time>Radom</span><span>pon–pt 16–22</span></p>
-                <p class="footer__live-now"><i class="footer__live-dot" aria-hidden="true"></i><span data-available-text>Dostępny pon–pt 16–22</span></p>
-                <p class="footer__live-text">Szukam stażu, pracy lub zleceń. Strony WWW, serwis komputerowy i&nbsp;praca z&nbsp;klientem.</p>
-                <div class="footer__live-btns">
+            <div class="footer__contact">
+                <p class="footer__contact-label">Kontakt</p>
+                <p class="footer__contact-title">Porozmawiajmy</p>
+                <a class="footer__contact-mail" href="mailto:dams.mateusz@gmail.com">dams.mateusz@gmail.com</a>
+                <div class="footer__contact-btns">
                     <a class="footer__btn footer__btn--fill" href="mailto:dams.mateusz@gmail.com">Napisz e-mail</a>
                     <a class="footer__btn" href="tel:+48505309362">505 309 362</a>
                     <a class="footer__btn" href="../cv/CV-Mateusz-Dams.pdf" download>Pobierz CV</a>
                 </div>
-                <p class="footer__live-mail">dams.mateusz@gmail.com</p>
             </div>
         </div>
-        <nav class="footer__col" aria-label="Sekcje strony">
+        <nav aria-label="Sekcje strony">
             <h2 class="footer__title">Strona</h2>
             <ul class="footer__tree">
                 <li><a href="../index.html#o-mnie">O mnie</a></li>
@@ -253,7 +267,7 @@
                 <li><a href="../index.html#kontakt">Kontakt</a></li>
             </ul>
         </nav>
-        <nav class="footer__col" aria-label="Projekty">
+        <nav aria-label="Projekty">
             <h2 class="footer__title">Projekty</h2>
             <ul class="footer__tree footer__projects">
                 <li><a class="footer__project" href="../projekty/pm-boxing.html"><img src="../assets/img/projekty/mini/pm-boxing.webp" alt="" width="56" height="40" loading="lazy"><span><b>PM Boxing Studio</b><small><i class="footer__project-dot" aria-hidden="true"></i>Działa · Studio boksu</small></span></a></li>
@@ -265,11 +279,11 @@
     </div>
     <div class="container footer__status">
         <p class="status-bar">
-            <span class="status-bar__branch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="4" cy="13" r="1.6"/><circle cx="12" cy="4.5" r="1.6"/><path d="M4 4.6v6.8M12 6.1c0 3.2-4.3 2.6-7.2 5.3"/></svg><span class="status-bar__branch-name">main</span></span>
-            <span class="status-bar__item" data-last-commit hidden></span>
-            <span class="status-bar__item status-bar__stack">HTML · CSS · JS</span>
-            <span class="status-bar__item status-bar__meta">UTF-8</span>
-            <span class="status-bar__item status-bar__meta">PL</span>
+            <span class="status-bar__branch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="4" cy="13" r="1.6"/><circle cx="12" cy="4.5" r="1.6"/><path d="M4 4.6v6.8M12 6.1c0 3.2-4.3 2.6-7.2 5.3"/></svg><span>main</span></span>
+            <span data-last-commit hidden></span>
+            <span class="status-bar__stack">HTML · CSS · JS</span>
+            <span class="status-bar__meta">UTF-8</span>
+            <span class="status-bar__meta">PL</span>
             <a class="status-bar__link" href="https://github.com/mateusz-dams/mateusz-dams.github.io" target="_blank" rel="noopener"><span class="status-bar__long">kod na </span>GitHub<span class="status-bar__long">ie</span> <span aria-hidden="true">↗</span><span class="sr-only"> (otworzy się w nowej karcie)</span></a>
         </p>
     </div>

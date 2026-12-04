@@ -14,17 +14,28 @@
     <meta property="og:url" content="https://mateusz-dams.github.io/projekty/cod.html">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:type" content="website">
-    <meta name="theme-color" content="#f4f6fb">
+    <meta name="theme-color" content="#f5f6f8">
     <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/fonts/bricolage-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../assets/fonts/jetbrains-mono-bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/style.css?v=18">
-    <script>document.documentElement.classList.add('js');</script>
-    <script src="../js/main.js?v=18" defer></script>
+    <link rel="stylesheet" href="../css/style.css?v=23">
+    <link rel="stylesheet" href="../css/dark.css?v=3">
+    <!-- Przed rysowaniem strony: znacznik "js" (animacje nie mrugną) i motyw jasny / ciemny -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try { saved = localStorage.getItem('motyw'); } catch (e) { /* bez dostępu do pamięci przeglądarki */ }
+            var dark = saved ? saved === 'ciemny' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            root.classList.add('js');
+            root.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
+    <script src="../js/main.js?v=23" defer></script>
 </head>
 <body>
-<a class="skip" href="#tresc">Przejdź do treści</a>
+<a class="skip-link" href="#tresc">Przejdź do treści</a>
 
 <header class="header" id="header">
     <div class="container header__inner">
@@ -36,6 +47,10 @@
             <a class="header__link" href="../index.html#umiejetnosci">Umiejętności</a>
             <a class="btn btn--line btn--small" href="#kontakt">Kontakt</a>
         </nav>
+        <button class="header__theme" type="button" data-theme-toggle aria-label="Włącz tryb ciemny" title="Tryb jasny / ciemny">
+            <svg class="header__theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+            <svg class="header__theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>
     </div>
 </header>
 
@@ -107,17 +122,36 @@
         </div>
     </section>
 
+    <!-- Technologie -->
+    <section class="section--pt section--pb tech-stack">
+        <div class="container">
+            <div class="tech-stack__box reveal">
+                <h2 class="tech-stack__title">Technologie</h2>
+                <ul class="tech-stack__list">
+                    <li><img src="../assets/img/tech/wordpress-plain.svg" alt="" width="26" height="26">WordPress</li>
+                    <li><img src="../assets/img/tech/php-original.svg" alt="" width="26" height="26">PHP</li>
+                    <li><img src="../assets/img/tech/html5-original.svg" alt="" width="26" height="26">HTML</li>
+                    <li><img src="../assets/img/tech/css3-original.svg" alt="" width="26" height="26">CSS</li>
+                    <li><img src="../assets/img/tech/javascript-original.svg" alt="" width="26" height="26">JavaScript</li>
+                    <li><img src="../assets/img/logo/scf.svg" alt="" width="26" height="26">Secure Custom Fields</li>
+                    <li><img src="../assets/img/logo/tag-manager.svg" alt="" width="26" height="26">GA4 i&nbsp;Tag Manager</li>
+                    <li><img src="../assets/img/logo/consent-mode.webp" alt="" width="26" height="26">Consent Mode v2</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <!-- Zadanie klienta: punkt zlecenia po lewej, rozwiązanie po prawej -->
     <section class="section--pt section--pb client-brief" id="zlecenie" aria-labelledby="client-brief-title">
         <div class="container">
-            <header class="section__header client-brief__header reveal">
+            <header class="section__header reveal">
                 <p class="client-brief__from"><span class="client-brief__avatar" aria-hidden="true">CO</span>Dla Centrum Odkrywania Doskonałości</p>
                 <h2 class="section__title" id="client-brief-title">Czego centrum potrzebowało i&nbsp;co dostało</h2>
             </header>
 
             <ol class="client-brief__list">
                 <li class="client-brief__row reveal">
-                    <div class="client-brief__need">
+                    <div>
                         <span class="client-brief__label">Usługi</span>
                         <p class="client-brief__quote">Rodzic lub dorosły ma szybko trafić do właściwej usługi.</p>
                     </div>
@@ -132,7 +166,7 @@
                 </li>
 
                 <li class="client-brief__row reveal">
-                    <div class="client-brief__need">
+                    <div>
                         <span class="client-brief__label">Wdrożenie</span>
                         <p class="client-brief__quote">Nowy wygląd bez przepisywania treści, sklepu i&nbsp;kursów.</p>
                     </div>
@@ -147,7 +181,7 @@
                 </li>
 
                 <li class="client-brief__row reveal">
-                    <div class="client-brief__need">
+                    <div>
                         <span class="client-brief__label">Kampanie</span>
                         <p class="client-brief__quote">Kampanie reklamowe mają pomiar przez Google Tag Manager.</p>
                     </div>
@@ -182,7 +216,7 @@
                     <li><button class="gallery__tab" type="button" data-gallery-tab="8">Kontakt</button></li>
                 </ol>
 
-                <div class="gallery__stage reveal">
+                <div class="reveal">
                     <div class="gallery__window">
                         <div class="gallery__bar" aria-hidden="true"><span class="gallery__dots"><i></i><i></i><i></i></span><span class="gallery__url">cod.biz.pl</span></div>
                         <ul class="gallery__list" id="gallery" tabindex="0" aria-label="Zrzuty strony z komputera, przełączane strzałkami albo spisem sekcji">
@@ -237,24 +271,6 @@
         </div>
     </section>
 
-    <!-- Technologie -->
-    <section class="section--pt tech-stack">
-        <div class="container">
-            <div class="tech-stack__box reveal">
-                <h2 class="tech-stack__title">Technologie</h2>
-                <ul class="tech-stack__list">
-                    <li><img src="../assets/img/tech/wordpress-plain.svg" alt="" width="26" height="26">WordPress</li>
-                    <li><img src="../assets/img/tech/php-original.svg" alt="" width="26" height="26">PHP</li>
-                    <li><img src="../assets/img/tech/html5-original.svg" alt="" width="26" height="26">HTML</li>
-                    <li><img src="../assets/img/tech/css3-original.svg" alt="" width="26" height="26">CSS</li>
-                    <li><img src="../assets/img/tech/javascript-original.svg" alt="" width="26" height="26">JavaScript</li>
-                    <li><img src="../assets/img/logo/scf.svg" alt="" width="26" height="26">Secure Custom Fields</li>
-                    <li><img src="../assets/img/logo/tag-manager.svg" alt="" width="26" height="26">GA4 i&nbsp;Tag Manager</li>
-                    <li><img src="../assets/img/logo/consent-mode.webp" alt="" width="26" height="26">Consent Mode v2</li>
-                </ul>
-            </div>
-        </div>
-    </section>
 
     <!-- Wezwanie do działania i następny projekt -->
     <section class="contact project-end" id="kontakt" aria-labelledby="contact-title">
@@ -276,7 +292,7 @@
             </a>
         </div>
         <div class="container project-end__more">
-            <a class="prev-project" href="movena.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="prev-project__text"><span class="prev-project__label">Poprzedni:</span> <strong>Movena Pilates Studio</strong></span></a>
+            <a class="prev-project" href="movena.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><span class="prev-project__label">Poprzedni:</span> <strong>Movena Pilates Studio</strong></span></a>
         </div>
     </section>
 </main>
@@ -285,19 +301,18 @@
     <div class="container footer__main">
         <div class="footer__about">
             <a class="footer__logo" href="../index.html" aria-label="Mateusz Dams – strona główna"><span class="footer__logo-home">~/</span>mateusz-dams<span class="footer__logo-cursor" aria-hidden="true"></span></a>
-            <div class="footer__live" data-available>
-                <p class="footer__live-top"><span data-radom-time>Radom</span><span>pon–pt 16–22</span></p>
-                <p class="footer__live-now"><i class="footer__live-dot" aria-hidden="true"></i><span data-available-text>Dostępny pon–pt 16–22</span></p>
-                <p class="footer__live-text">Szukam stażu, pracy lub zleceń. Strony WWW, serwis komputerowy i&nbsp;praca z&nbsp;klientem.</p>
-                <div class="footer__live-btns">
+            <div class="footer__contact">
+                <p class="footer__contact-label">Kontakt</p>
+                <p class="footer__contact-title">Porozmawiajmy</p>
+                <a class="footer__contact-mail" href="mailto:dams.mateusz@gmail.com">dams.mateusz@gmail.com</a>
+                <div class="footer__contact-btns">
                     <a class="footer__btn footer__btn--fill" href="mailto:dams.mateusz@gmail.com">Napisz e-mail</a>
                     <a class="footer__btn" href="tel:+48505309362">505 309 362</a>
                     <a class="footer__btn" href="../cv/CV-Mateusz-Dams.pdf" download>Pobierz CV</a>
                 </div>
-                <p class="footer__live-mail">dams.mateusz@gmail.com</p>
             </div>
         </div>
-        <nav class="footer__col" aria-label="Sekcje strony">
+        <nav aria-label="Sekcje strony">
             <h2 class="footer__title">Strona</h2>
             <ul class="footer__tree">
                 <li><a href="../index.html#o-mnie">O mnie</a></li>
@@ -308,7 +323,7 @@
                 <li><a href="../index.html#kontakt">Kontakt</a></li>
             </ul>
         </nav>
-        <nav class="footer__col" aria-label="Projekty">
+        <nav aria-label="Projekty">
             <h2 class="footer__title">Projekty</h2>
             <ul class="footer__tree footer__projects">
                 <li><a class="footer__project" href="../projekty/pm-boxing.html"><img src="../assets/img/projekty/mini/pm-boxing.webp" alt="" width="56" height="40" loading="lazy"><span><b>PM Boxing Studio</b><small><i class="footer__project-dot" aria-hidden="true"></i>Działa · Studio boksu</small></span></a></li>
@@ -320,11 +335,11 @@
     </div>
     <div class="container footer__status">
         <p class="status-bar">
-            <span class="status-bar__branch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="4" cy="13" r="1.6"/><circle cx="12" cy="4.5" r="1.6"/><path d="M4 4.6v6.8M12 6.1c0 3.2-4.3 2.6-7.2 5.3"/></svg><span class="status-bar__branch-name">main</span></span>
-            <span class="status-bar__item" data-last-commit hidden></span>
-            <span class="status-bar__item status-bar__stack">HTML · CSS · JS</span>
-            <span class="status-bar__item status-bar__meta">UTF-8</span>
-            <span class="status-bar__item status-bar__meta">PL</span>
+            <span class="status-bar__branch"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="3" r="1.6"/><circle cx="4" cy="13" r="1.6"/><circle cx="12" cy="4.5" r="1.6"/><path d="M4 4.6v6.8M12 6.1c0 3.2-4.3 2.6-7.2 5.3"/></svg><span>main</span></span>
+            <span data-last-commit hidden></span>
+            <span class="status-bar__stack">HTML · CSS · JS</span>
+            <span class="status-bar__meta">UTF-8</span>
+            <span class="status-bar__meta">PL</span>
             <a class="status-bar__link" href="https://github.com/mateusz-dams/mateusz-dams.github.io" target="_blank" rel="noopener"><span class="status-bar__long">kod na </span>GitHub<span class="status-bar__long">ie</span> <span aria-hidden="true">↗</span><span class="sr-only"> (otworzy się w nowej karcie)</span></a>
         </p>
     </div>

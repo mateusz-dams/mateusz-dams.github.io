@@ -353,7 +353,7 @@ function initNotFound() {
 
     const sections = ['o-mnie', 'projekty', 'cwiczenia', 'doswiadczenie', 'umiejetnosci', 'kontakt'];
     const projects = [['pm-boxing', 'PM Boxing Studio'], ['movena', 'Movena Pilates Studio'], ['cod', 'Centrum Odkrywania Doskonałości'], ['bizzlife', 'Bizzlife']];
-    const drills = [['topblind', 'Topblind'], ['austrowaren', 'Austrowaren'], ['silvermedica', 'Silver Medica'], ['azs', 'Portal leczenia AZS'], ['leadtrust', 'Leadtrust Group'], ['staxx', 'Staxx Polska']];
+    const practiceSites = [['topblind', 'Topblind'], ['austrowaren', 'Austrowaren'], ['silvermedica', 'Silver Medica'], ['azs', 'Portal leczenia AZS'], ['leadtrust', 'Leadtrust Group'], ['staxx', 'Staxx Polska']];
     const commands = ['help', 'ls', 'cd', 'whoami', 'projekty', 'cv', 'kontakt', 'clear'];
     const cvUrl = '/cv/CV-Mateusz-Dams.pdf';
 
@@ -463,9 +463,9 @@ function initNotFound() {
         const inFolder = (items, name) => items.some(([id]) => id === name);
 
         if (folder === 'projekty' && inFolder(projects, file)) return `/projekty/${file}.html`;
-        if (folder === 'cwiczenia' && inFolder(drills, file)) return `/cwiczenia/${file}.html`;
+        if (folder === 'cwiczenia' && inFolder(practiceSites, file)) return `/cwiczenia/${file}.html`;
         if (!file && inFolder(projects, folder)) return `/projekty/${folder}.html`;
-        if (!file && inFolder(drills, folder)) return `/cwiczenia/${folder}.html`;
+        if (!file && inFolder(practiceSites, folder)) return `/cwiczenia/${folder}.html`;
         return null;
     };
 
@@ -497,7 +497,7 @@ function initNotFound() {
         if (command === 'help') help();
         else if (command === 'ls') {
             if (/^projekty\/?$/.test(arg)) listOf(projects, 'projekty');
-            else if (/^cwiczenia\/?$/.test(arg)) listOf(drills, 'cwiczenia');
+            else if (/^cwiczenia\/?$/.test(arg)) listOf(practiceSites, 'cwiczenia');
             else placesList();
         } else if (command === 'cd') {
             const href = resolveTarget(arg);
@@ -517,7 +517,7 @@ function initNotFound() {
             line(el('span', 'not-found__muted', '# strony dla firm'));
             listOf(projects, 'projekty');
             line(el('span', 'not-found__muted', '# strony treningowe'));
-            listOf(drills, 'cwiczenia');
+            listOf(practiceSites, 'cwiczenia');
         } else if (command === 'cv') {
             line(el('span', 'not-found__ok', 'otwieram cv.pdf…'));
             window.open(cvUrl, '_blank', 'noopener');
@@ -564,7 +564,7 @@ function initNotFound() {
         } else if (event.key === 'Tab') {
             const value = input.value;
             const options = value.startsWith('cd ')
-                ? ['~', ...sections, ...projects.map(([id]) => `projekty/${id}`), ...drills.map(([id]) => `cwiczenia/${id}`)].map((item) => `cd ${item}`)
+                ? ['~', ...sections, ...projects.map(([id]) => `projekty/${id}`), ...practiceSites.map(([id]) => `cwiczenia/${id}`)].map((item) => `cd ${item}`)
                 : commands;
             const match = options.filter((option) => option.startsWith(value));
 
@@ -606,42 +606,40 @@ function initNotFound() {
     })();
 }
 
-/* --- Stopka: panel dostępności (.footer__live) ---
-   Godzina w Radomiu i stan liczone na żywo w czasie polskim, więc działa tak samo z każdego kraju.
-   Pon–pt 16:00–22:00: zielona kropka „Dostępny teraz”, poza tym szara i informacja, kiedy będę dostępny. --- */
+/* --- Motyw jasny / ciemny ---
+   Na start motyw ustawia już skrypt w <head> (według systemu albo zapamiętanego wyboru).
+   Przycisk przełącza motyw i zapamiętuje wybór. Bez wyboru strona idzie za ustawieniem systemu. --- */
 
-function initAvailability() {
-    const panel = document.querySelector('[data-available]');
-    const text = document.querySelector('[data-available-text]');
-    const clock = document.querySelector('[data-radom-time]');
+function initTheme() {
+    const root = document.documentElement;
+    const button = document.querySelector('[data-theme-toggle]');
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const meta = document.querySelector('meta[name="theme-color"]');
 
-    if (!panel || !text || !window.Intl) return;
-
-    const format = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Warsaw', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-    });
-
-    const tick = () => {
-        const parts = Object.fromEntries(format.formatToParts(new Date()).map((part) => [part.type, part.value]));
-        const hour = Number(parts.hour);
-        const day = parts.weekday;
-        const workday = !['Sat', 'Sun'].includes(day);
-        const now = workday && hour >= 16 && hour < 22;
-
-        let label = 'Dostępny teraz';
-        if (!now) {
-            if (workday && hour < 16) label = 'Dostępny dziś od 16:00';
-            else if (['Mon', 'Tue', 'Wed', 'Thu'].includes(day)) label = 'Dostępny jutro od 16:00';
-            else label = 'Dostępny w pon. od 16:00';
-        }
-
-        panel.classList.toggle('is-now', now);
-        text.textContent = label;
-        if (clock) clock.textContent = `Radom · ${parts.hour}:${parts.minute}`;
+    const apply = (dark) => {
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (button) button.setAttribute('aria-label', dark ? 'Włącz tryb jasny' : 'Włącz tryb ciemny');
+        if (meta) meta.content = dark ? '#0a0e18' : '#f5f6f8';
     };
 
-    tick();
-    setInterval(tick, 30 * 1000);
+    const saved = () => {
+        try { return localStorage.getItem('motyw'); } catch { return null; }
+    };
+
+    apply(root.dataset.theme === 'dark');
+
+    if (button) {
+        button.addEventListener('click', () => {
+            const dark = root.dataset.theme !== 'dark';
+            apply(dark);
+            try { localStorage.setItem('motyw', dark ? 'ciemny' : 'jasny'); } catch { /* bez zapisu działa do odświeżenia */ }
+        });
+    }
+
+    // Zmiana w systemie działa, dopóki ktoś nie wybrał motywu sam
+    system.addEventListener('change', (event) => {
+        if (!saved()) apply(event.matches);
+    });
 }
 
 /* --- Pasek stanu: data ostatniej zmiany strony.
@@ -773,6 +771,53 @@ function initMenuSpy() {
             else link.removeAttribute('aria-current');
         });
     });
+}
+
+/* --- Pływająca pigułka: tło przesuwa się pod pozycję menu lub zakładkę ---
+   Bez najechania stoi pod aktywną pozycją (aria-current). --- */
+
+function initPill(nav, itemSelector, pillClass, followHover = true) {
+    if (!nav) return;
+
+    const items = [...nav.querySelectorAll(itemSelector)];
+    if (!items.length) return;
+
+    const pill = document.createElement('span');
+    pill.className = `${pillClass} is-instant`;
+    pill.setAttribute('aria-hidden', 'true');
+    nav.prepend(pill);
+    nav.classList.add('has-pill');
+
+    let hovered = null;
+
+    const place = () => {
+        const item = hovered || nav.querySelector(`${itemSelector}[aria-current="true"]`);
+
+        if (!item || !item.offsetWidth) {
+            pill.style.opacity = 0;
+            return;
+        }
+
+        pill.style.width = `${item.offsetWidth}px`;
+        pill.style.height = `${item.offsetHeight}px`;
+        pill.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
+        pill.style.opacity = 1;
+    };
+
+    if (followHover) items.forEach((item) => {
+        item.addEventListener('mouseenter', () => { hovered = item; place(); });
+        item.addEventListener('focus', () => { hovered = item; place(); });
+        item.addEventListener('blur', () => { hovered = null; place(); });
+    });
+    if (followHover) nav.addEventListener('mouseleave', () => { hovered = null; place(); });
+
+    // aktywna pozycja zmienia się przy przewijaniu
+    new MutationObserver(place).observe(nav, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+    window.addEventListener('resize', place);
+
+    // pierwsze ustawienie bez animacji, potem płynnie
+    place();
+    requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.remove('is-instant')));
 }
 
 /* --- Wypływanie elementów przy przewijaniu --- */
@@ -1143,11 +1188,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initPracticeSitesPreview();
     initPracticeSitesSlider();
     initCopy();
+    initTheme();
     initTabbar();
+    initPill(document.querySelector('.header__menu'), '.header__link', 'header__pill');
+    // na telefonie bez najeżdżania: pigułka idzie tylko za aktywną zakładką
+    initPill(document.querySelector('.tabbar'), '.tabbar__link', 'tabbar__pill', false);
     initGallery();
     initLivePreview();
     initSiteMap();
     initStatusBar();
-    initAvailability();
     greetDevelopers();
 });
