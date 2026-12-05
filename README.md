@@ -37,7 +37,7 @@ Każdy projekt ma w swoim folderze opis „Mój udział” (cel, mój zakres, sp
 
 <br>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/readme/naglowek-cwiczenia-ciemny.png"><img src="assets/img/readme/naglowek-cwiczenia.png" alt="Strony treningowe" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/readme/naglowek-cwiczenia-ciemny.png"><img src="assets/img/readme/naglowek-cwiczenia.png" alt="Projekty szkoleniowe" width="100%"></picture></p>
 
 <p align="center">
 <a href="https://mateusz-dams.github.io/cwiczenia/topblind.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/readme/cwiczenie-topblind-ciemny.webp"><img src="assets/img/readme/cwiczenie-topblind.webp" alt="Topblind" width="32%"></picture></a>
@@ -85,10 +85,10 @@ a potem otworzyć `http://localhost:8000/`.
 ```
 index.html          strona główna portfolio
 projekty/           podstrony projektów dla firm
-cwiczenia/          podstrony projektów treningowych z podglądem na żywo
+cwiczenia/          podstrony projektów szkoleniowych z podglądem na żywo
 css/, js/           style i skrypty portfolio
 assets/             zdjęcia, ikony, logotypy, czcionki, grafiki do README
-                    i wspólne dodatki do projektów treningowych
+                    i wspólne dodatki do projektów szkoleniowych
 cv/                 CV w PDF
 cod/, pm-boxing/, movena/, bizzlife/
   ├── README.md     opis projektu i mój udział
@@ -96,7 +96,7 @@ cod/, pm-boxing/, movena/, bizzlife/
   ├── zrzuty/       zrzuty ekranu
   └── …             statyczna kopia strony
 topblind/, austrowaren/, silvermedica/, azs/, leadtrust/, staxx/
-                    projekty treningowe
+                    projekty szkoleniowe
 ```
 
 </details>
@@ -109,4 +109,4 @@ topblind/, austrowaren/, silvermedica/, azs/, leadtrust/, staxx/
 
 <br>
 
-<sub>Autor kodu portfolio i stron treningowych: Mateusz Dams. Fragmenty kodu motywów WordPress są pokazane wyłącznie do wglądu. Prawa do motywów, treści i zdjęć należą do firm, dla których powstały (zobacz [LICENSE](LICENSE)). Projekty graficzne ćwiczeń: agencja Ajmer.</sub>
+<sub>Autor kodu portfolio i projektów szkoleniowych: Mateusz Dams. Fragmenty kodu motywów WordPress są pokazane wyłącznie do wglądu. Prawa do motywów, treści i zdjęć należą do firm, dla których powstały (zobacz [LICENSE](LICENSE)). Projekty graficzne ćwiczeń: agencja Ajmer.</sub>

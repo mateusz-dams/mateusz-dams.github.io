@@ -1,4 +1,4 @@
-# Staxx Polska – projekt treningowy
+# Staxx Polska – projekt szkoleniowy
 
 Ćwiczenie z kodowania stron: katalog producenta wózków paletowych, zakodowana w HTML, CSS i JavaScript na podstawie **profesjonalnego projektu graficznego agencji Ajmer**. Projekt graficzny, treści i zdjęcia nie są moje – moja praca to przeniesienie projektu na działający, responsywny kod.
 

@@ -1,4 +1,4 @@
-# Topblind – projekt treningowy
+# Topblind – projekt szkoleniowy
 
 Ćwiczenie z kodowania stron: sklep z plisami i roletami na wymiar, zakodowana w HTML, CSS i JavaScript na podstawie **profesjonalnego projektu graficznego agencji Ajmer**. Projekt graficzny, treści i zdjęcia nie są moje – moja praca to przeniesienie projektu na działający, responsywny kod.
 

@@ -1,5 +1,5 @@
-/* Wspólne dodatki do projektów treningowych (portfolio Mateusza Damsa).
-   - plakietka „Projekt treningowy” z powrotem do portfolio,
+/* Wspólne dodatki do projektów szkoleniowych (portfolio Mateusza Damsa).
+   - plakietka „Projekt szkoleniowy” z powrotem do portfolio,
    - komunikat przy linkach do podstron, których nie obejmowało ćwiczenie,
    - formularze w trybie pokazowym (nic nie jest wysyłane),
    - menu mobilne tam, gdzie projekt go nie miał, i obsługa przycisku menu klawiaturą.
@@ -7,7 +7,7 @@
 */
 (function () {
   'use strict';
-  var LINK_MSG = 'Ta podstrona nie była częścią projektu treningowego.';
+  var LINK_MSG = 'Ta podstrona nie była częścią projektu szkoleniowego.';
   var FORM_MSG = 'To widok pokazowy formularza. Dane nie są nigdzie wysyłane.';
   var SEARCH_MSG = 'To interfejs wyszukiwarki. Samo wyszukiwanie nie było częścią ćwiczenia.';
 
@@ -30,7 +30,7 @@
   var badge = document.createElement('a');
   badge.className = 'trn-badge';
   badge.href = '../index.html';
-  badge.innerHTML = '<b>Projekt treningowy</b> · wróć do portfolio';
+  badge.innerHTML = '<b>Projekt szkoleniowy</b> · wróć do portfolio';
   // W podglądzie na stronie portfolio plakietka jest zbędna
   if (window.self === window.top) document.body.appendChild(badge);
 

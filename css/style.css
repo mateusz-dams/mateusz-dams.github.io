@@ -450,6 +450,18 @@ svg {
     transition: transform .3s var(--ease);
 }
 
+/* Telefon: link ma 44 px wysokości, żeby łatwo w niego trafić palcem */
+@media (max-width: 768px) {
+    .link-arrow {
+        margin-top: 6px;
+        padding: 10px 0;
+    }
+
+    .link-arrow::after {
+        bottom: 6px;
+    }
+}
+
 .link-arrow:hover::after {
     transform: scaleX(1);
 }
@@ -1216,6 +1228,17 @@ svg {
 @media (max-width: 576px) {
     .hero .hero__buttons {
         grid-template-columns: 1.15fr 1fr;
+    }
+}
+
+/* Wąskie telefony: równe przyciski, a dopisek (PDF) znika, żeby napis nie dotykał ramki */
+@media (max-width: 430px) {
+    .hero .hero__buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero .hero__pdf {
+        display: none;
     }
 }
 
@@ -1989,9 +2012,10 @@ svg {
         order: -1;
         align-self: flex-end;
         width: 46%;
-        margin: -40px 4px 18px 0;
-        -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
-        mask-image: linear-gradient(#000 62%, transparent 92%);
+        /* Cały telefon w kaflu: góra nie jest ucięta, a dół wygasa dopiero pod napisem ze strony */
+        margin: 4px 6px 18px 0;
+        -webkit-mask-image: linear-gradient(#000 74%, transparent 98%);
+        mask-image: linear-gradient(#000 74%, transparent 98%);
     }
 }
 
@@ -2198,8 +2222,8 @@ svg {
     }
 }
 
-/* --- Strony treningowe: .practice-sites ---
-   Telefon i tablet: strony treningowe jako slider z kartami */
+/* --- Projekty szkoleniowe: .practice-sites ---
+   Telefon i tablet: projekty szkoleniowe jako slider z kartami */
 
 .practice-sites .practice-sites__list {
     border-top: 2px solid var(--color-ink);
@@ -2410,8 +2434,8 @@ svg {
     .practice-sites .slider-nav__btn {
         display: grid;
         place-items: center;
-        width: 42px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
         border: 1.5px solid var(--color-line-strong);
         border-radius: 50%;
         background-color: var(--color-white);
@@ -2787,12 +2811,32 @@ svg {
 .experience .education {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: 14px 36px;
     margin-top: 20px;
     padding: 18px 24px;
-    border: 1.5px dashed var(--color-line-strong);
+    border: 1px solid var(--color-line);
     border-radius: var(--radius-big);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow);
+}
+
+/* Podpis bloku, żeby szkoła i certyfikat nie ginęły pod kartami doświadczenia */
+.experience .education__title {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-muted);
+    font: 700 13px/1.2 var(--font-mono);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .experience .education__title {
+        grid-column: 1 / -1;
+        padding: 6px 4px 0;
+        text-align: left;
+    }
 }
 
 @media (max-width: 768px) {
@@ -2803,6 +2847,8 @@ svg {
         margin-top: 12px;
         padding: 0;
         border: 0;
+        background-color: transparent;
+        box-shadow: none;
     }
 }
 
@@ -2866,6 +2912,15 @@ svg {
 .experience .education__item a {
     color: var(--color-blue);
     font-weight: 600;
+}
+
+/* Telefon: większe pole dotyku linku, bez zmiany wyglądu wiersza */
+@media (max-width: 768px) {
+    .experience .education__item a {
+        display: inline-block;
+        margin: -13px 0;
+        padding: 13px 0;
+    }
 }
 
 @media (max-width: 768px) {

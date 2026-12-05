@@ -516,7 +516,7 @@ function initNotFound() {
         } else if (command === 'projekty') {
             line(el('span', 'not-found__muted', '# strony dla firm'));
             listOf(projects, 'projekty');
-            line(el('span', 'not-found__muted', '# strony treningowe'));
+            line(el('span', 'not-found__muted', '# projekty szkoleniowe'));
             listOf(practiceSites, 'cwiczenia');
         } else if (command === 'cv') {
             line(el('span', 'not-found__ok', 'otwieram cv.pdf…'));
@@ -743,7 +743,7 @@ function initHeader() {
 
 /* --- Menu: podkreślenie sekcji, w której jest odwiedzający ---
    Ta sama zasada co w logo: liczy się sekcja, której góra minęła 40% wysokości ekranu.
-   Na samej górze (pierwsza sekcja) nic nie jest podkreślone; „Strony treningowe” podkreślają „Projekty”. --- */
+   Na samej górze (pierwsza sekcja) nic nie jest podkreślone; „Projekty szkoleniowe” podkreślają „Projekty”. --- */
 
 function initMenuSpy() {
     const links = [...document.querySelectorAll('.header__link[href^="#"]')];
@@ -856,7 +856,7 @@ function initTechnologies() {
     });
 }
 
-/* --- Strony treningowe (practice-sites): podgląd strony przy kursorze --- */
+/* --- Projekty szkoleniowe (practice-sites): podgląd strony przy kursorze --- */
 
 function initPracticeSitesPreview() {
     const preview = document.getElementById('practice-sites-preview');
@@ -883,7 +883,7 @@ function initPracticeSitesPreview() {
     });
 }
 
-/* --- Strony treningowe na telefonie: slider ze strzałkami, licznikiem,
+/* --- Projekty szkoleniowe na telefonie: slider ze strzałkami, licznikiem,
    paskiem postępu, przeciąganiem myszką i powolnym samym przewijaniem --- */
 
 function initPracticeSitesSlider() {

@@ -1,4 +1,4 @@
-# Leadtrust Group – projekt treningowy
+# Leadtrust Group – projekt szkoleniowy
 
 Ćwiczenie z kodowania stron: strona agencji pracy z osobnymi ścieżkami dla pracowników i pracodawców, zakodowana w HTML, CSS i JavaScript na podstawie **profesjonalnego projektu graficznego agencji Ajmer**. Projekt graficzny, treści i zdjęcia nie są moje – moja praca to przeniesienie projektu na działający, responsywny kod.
 

@@ -19,7 +19,7 @@
     <link rel="preload" href="assets/fonts/bricolage-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/bricolage-bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/jetbrains-mono-bold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/style.css?v=24">
+    <link rel="stylesheet" href="css/style.css?v=25">
     <link rel="stylesheet" href="css/dark.css?v=3">
     <!-- Przed rysowaniem strony: znacznik "js" (animacje nie mrugną) i motyw jasny / ciemny -->
     <script>
@@ -32,7 +32,7 @@
             root.dataset.theme = dark ? 'dark' : 'light';
         })();
     </script>
-    <script src="js/main.js?v=23" defer></script>
+    <script src="js/main.js?v=24" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#projekty">Przejdź do projektów</a>
@@ -70,7 +70,7 @@
                     <p class="hero__lead reveal">Uczeń IV klasy technikum informatycznego w&nbsp;Radomiu. Buduję strony i&nbsp;system CRM dla lokalnych firm, a&nbsp;na praktykach w&nbsp;serwisie naprawiałem i&nbsp;składałem komputery dla klientów.</p>
                     <div class="hero__buttons reveal">
                         <a class="btn btn--fill" href="#projekty">Zobacz projekty</a>
-                        <a class="btn btn--line" href="cv/CV-Mateusz-Dams.pdf" download>Pobierz CV (PDF)</a>
+                        <a class="btn btn--line" href="cv/CV-Mateusz-Dams.pdf" download>Pobierz CV<span class="hero__pdf"> (PDF)</span></a>
                     </div>
                 </div>
                 <ul class="hero__facts reveal">
@@ -248,11 +248,11 @@
         </div>
     </section>
 
-    <!-- Strony treningowe -->
+    <!-- Projekty szkoleniowe -->
     <section class="section--pt section--pb practice-sites" id="cwiczenia" aria-labelledby="practice-sites-title">
         <div class="container">
             <header class="section__header reveal">
-                <h2 class="section__title" id="practice-sites-title">Strony treningowe</h2>
+                <h2 class="section__title" id="practice-sites-title">Projekty szkoleniowe</h2>
                 <p class="section__desc">Kodowałem je w&nbsp;HTML, CSS i&nbsp;JavaScript na podstawie projektów graficznych agencji Ajmer. Projekt i&nbsp;treści nie są moje, moja praca to kod.</p>
             </header>
             <div class="slider-nav">
@@ -297,7 +297,7 @@
                         <li>Recepcja: doradzanie klientom w&nbsp;wyborze pakietów treningów i&nbsp;obsługa klienta.</li>
                     </ul>
                     <ul class="experience__stats">
-                        <li><strong>2</strong><span>strony na własnych motywach</span></li>
+                        <li><strong>2</strong><span>strony obu studiów na własnych motywach</span></li>
                         <li><strong>~100</strong><span>telefonów od klientów z&nbsp;reklam w&nbsp;3 miesiące</span></li>
                         <li><strong>CRM</strong><span>budowany we dwóch z&nbsp;właścicielem</span></li>
                     </ul>
@@ -338,6 +338,7 @@
                 </article>
             </div>
             <div class="education reveal">
+                <h3 class="education__title">Szkoła i&nbsp;certyfikat</h3>
                 <p class="education__item"><img class="education__logo" src="assets/img/logo/zse.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Technik informatyk</strong>, ZSE w&nbsp;Radomiu, 2023–2028, klasa 4</span></p>
                 <p class="education__item"><span class="education__logo education__logo--cisco"><img src="assets/img/logo/cisco.svg" alt="" width="108" height="57" loading="lazy"></span><span><strong>Cisco: Introduction to Cybersecurity</strong>, 2023, <a href="https://www.credly.com/badges/55353ccf-3f31-4bdf-bcf1-a36fd44c333d/public_url" target="_blank" rel="noopener">weryfikacja<span class="sr-only"> na Credly (nowa karta)</span></a></span></p>
             </div>
@@ -453,7 +454,7 @@
             <ul class="footer__tree">
                 <li><a href="#o-mnie">O mnie</a></li>
                 <li><a href="#projekty">Projekty</a></li>
-                <li><a href="#cwiczenia">Strony treningowe</a></li>
+                <li><a href="#cwiczenia">Projekty szkoleniowe</a></li>
                 <li><a href="#doswiadczenie">Doświadczenie</a></li>
                 <li><a href="#umiejetnosci">Umiejętności</a></li>
                 <li><a href="#kontakt">Kontakt</a></li>

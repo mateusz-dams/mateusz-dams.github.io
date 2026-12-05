@@ -1,4 +1,4 @@
-# Austrowaren – projekt treningowy
+# Austrowaren – projekt szkoleniowy
 
 Ćwiczenie z kodowania stron: strona firmy projektującej systemy odbioru ścinki papieru, tektury i folii, zakodowana w HTML, CSS i JavaScript na podstawie **profesjonalnego projektu graficznego agencji Ajmer**. Projekt graficzny, treści i zdjęcia nie są moje – moja praca to przeniesienie projektu na działający, responsywny kod.
 
