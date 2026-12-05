@@ -409,10 +409,34 @@
     </section>
 </main>
 
-<footer class="footer">
+<footer class="footer footer--home">
     <div class="container footer__main">
         <div class="footer__about">
             <a class="footer__logo" href="#" aria-label="Mateusz Dams – strona główna"><span class="footer__logo-home">~/</span>mateusz-dams<span class="footer__logo-cursor" aria-hidden="true"></span></a>
+            <div class="footer__quick footer__quick--contact">
+                <h2 class="footer__title">Kontakt</h2>
+                <ul class="footer__icons">
+                    <li><a class="footer__icon" href="mailto:dams.mateusz@gmail.com" aria-label="Napisz e-mail: dams.mateusz@gmail.com" title="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span class="footer__icon-text" aria-hidden="true">dams.mateusz@gmail.com</span></a></li>
+                    <li class="footer__only-phone"><a class="footer__icon" href="tel:+48505309362" aria-label="Zadzwoń: 505 309 362" title="505 309 362"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg></a></li>
+                    <li class="footer__only-desktop"><button class="footer__icon footer__icon--number" type="button" data-copy="505 309 362" title="Kliknij, żeby skopiować numer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>505 309 362<span class="sr-only"> – kopiuj numer</span></button></li>
+                    <li><a class="footer__icon" href="https://github.com/mateusz-dams" target="_blank" rel="noopener" aria-label="GitHub: github.com/mateusz-dams (otworzy się w nowej karcie)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.5 2.6 5.5 2.9 5.5 2.9a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.3c0 4.6 2.8 5.6 5.5 6a3 3 0 0 0-.8 2.2V21"/></svg><span class="footer__icon-text" aria-hidden="true">github.com/mateusz-dams</span></a></li>
+                    <li><a class="footer__icon footer__icon--cv" href="cv/CV-Mateusz-Dams.pdf" download title="Pobierz CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/></svg>Pobierz CV</a></li>
+                </ul>
+            </div>
+            <div class="footer__quick footer__quick--services">
+                <h2 class="footer__title">Usługi</h2>
+                <ul class="footer__tree footer__services">
+                    <li>Projektowanie i&nbsp;kodowanie stron WWW</li>
+                    <li>Redesign istniejących stron</li>
+                    <li>Przenoszenie istniejących stron na WordPress</li>
+                    <li>Landing page’e pod reklamy</li>
+                    <li>Prowadzenie, audyty i&nbsp;optymalizacja kampanii Meta i&nbsp;Google&nbsp;Ads</li>
+                    <li>Wdrażanie analityki: GA4, Google Tag Manager, Meta Pixel</li>
+                    <li>SEO lokalne i&nbsp;Profil firmy w&nbsp;Google</li>
+                    <li>Serwis sprzętu komputerowego</li>
+                    <li>Doradztwo i&nbsp;sprzedaż</li>
+                </ul>
+            </div>
             <div class="footer__contact">
                 <p class="footer__contact-label">Kontakt</p>
                 <p class="footer__contact-title">Porozmawiajmy</p>
@@ -424,7 +448,7 @@
                 </div>
             </div>
         </div>
-        <nav aria-label="Sekcje strony">
+        <nav class="footer__nav footer__nav--pages" aria-label="Sekcje strony">
             <h2 class="footer__title">Strona</h2>
             <ul class="footer__tree">
                 <li><a href="#o-mnie">O mnie</a></li>
@@ -435,7 +459,7 @@
                 <li><a href="#kontakt">Kontakt</a></li>
             </ul>
         </nav>
-        <nav aria-label="Projekty">
+        <nav class="footer__nav footer__nav--projects" aria-label="Projekty">
             <h2 class="footer__title">Projekty</h2>
             <ul class="footer__tree footer__projects">
                 <li><a class="footer__project" href="projekty/pm-boxing.html"><img src="assets/img/projekty/mini/pm-boxing.webp" alt="" width="56" height="40" loading="lazy"><span><b>PM Boxing Studio</b><small><i class="footer__project-dot" aria-hidden="true"></i>Działa · Studio boksu</small></span></a></li>
