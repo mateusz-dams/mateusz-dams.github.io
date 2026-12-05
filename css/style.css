@@ -114,7 +114,6 @@ body {
 @media (max-width: 768px) {
     body {
         font-size: 16px;
-        padding-bottom: 104px;
         background-color: var(--color-bg-mobile);
     }
 }
@@ -924,6 +923,17 @@ svg {
     .header .header__status-short {
         display: inline;
     }
+
+    /* Logo, etykieta i przełącznik motywu mieszczą się bez przewijania na boki */
+    .header .header__inner {
+        gap: 10px;
+    }
+
+    .header .header__status {
+        gap: 7px;
+        padding: 7px 11px;
+        font-size: 12.5px;
+    }
 }
 
 /* Najmniejsze telefony: logo i etykieta mieszczą się w jednej linii */
@@ -1584,7 +1594,8 @@ svg {
 
 @media (max-width: 576px) {
     .about-me .about-me__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Węższe zdjęcie, żeby tekst w kaflu "Szukam pracy" miał miejsce na całe słowa w linii */
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
         grid-template-areas:
             'title title'
             'photo side'
@@ -1686,6 +1697,10 @@ svg {
 }
 
 @media (max-width: 576px) {
+    .about-me .about-me__side {
+        padding: 18px 16px;
+    }
+
     .about-me .about-me__side h3 {
         font-size: 18px;
     }
@@ -3474,6 +3489,13 @@ svg {
     --gradient: linear-gradient(110deg, var(--color-blue), var(--color-violet));
     background-color: var(--color-dark);
     color: var(--color-muted-light);
+}
+
+/* Telefon i tablet: miejsce na dolny pasek jest w kolorze stopki, bez jasnego pasa pod nią */
+@media (max-width: 768px) {
+    .footer {
+        padding-bottom: calc(104px + env(safe-area-inset-bottom));
+    }
 }
 
 .footer .footer__main {
